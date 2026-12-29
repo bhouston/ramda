@@ -21,7 +21,16 @@ import _curry2 from './internal/_curry2.js';
  *      R.and(false, true); //=> false
  *      R.and(false, false); //=> false
  */
-var and = _curry2(function and(a, b) {
+var and = _curry2(andValue);
+
+/**
+ * @param {boolean} a
+ * @param {boolean} b
+ * @returns {boolean}
+ * @ensures result === (a ? b : false)
+ */
+function andValue(a, b) {
   return a && b;
-});
+}
+
 export default and;

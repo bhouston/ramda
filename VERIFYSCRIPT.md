@@ -1,9 +1,7 @@
 # VerifyScript study of Ramda
 
-This branch adds contracts to the source for a [VerifyScript case study](https://github.com/bhouston/verifyscript/tree/main/studies/expansion). Run the following commands from the project root with the VerifyScript CLI on your path.
+Run `sh verify-study.sh` from this checkout with the [VerifyScript CLI](https://github.com/bhouston/verifyscript) on your path. Set `VSC` to use a specific executable.
 
-```sh
-vsc check --isolated source/internal/_nth.js source/internal/_objectIs.js source/internal/_identity.js
-```
+The 54 checks include arithmetic, argument order, comparisons, negative offsets, loop boundaries and first and last matches. The branch lifts selected callbacks out of currying and dispatch expressions and extracts index calculations. The exported API still applies the original wrappers. The proofs cover the named helpers in isolation, under their individual type, range and callback assumptions.
 
-Expect 3 verified functions and zero diagnostics. The checks cover relative indexing of integer arrays, numeric SameValue comparison and identity on strings. Currying and public dispatch are outside the proofs.
+Run `npm run spec` after installing development dependencies to exercise the public API. The study reproduces two separate boundary failures in the [case study report](https://github.com/bhouston/verifyscript/blob/main/packages/docs/docs/case-studies/ramda.md).

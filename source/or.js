@@ -21,7 +21,16 @@ import _curry2 from './internal/_curry2.js';
  *      R.or(false, true); //=> true
  *      R.or(false, false); //=> false
  */
-var or = _curry2(function or(a, b) {
+var or = _curry2(orValue);
+
+/**
+ * @param {boolean} a
+ * @param {boolean} b
+ * @returns {boolean}
+ * @ensures result === (a ? true : b)
+ */
+function orValue(a, b) {
   return a || b;
-});
+}
+
 export default or;

@@ -23,7 +23,7 @@ var range = _curry2(function range(from, to) {
   if (!(_isNumber(from) && _isNumber(to))) {
     throw new TypeError('Both arguments to range must be numbers');
   }
-  var length = from < to ? Math.ceil(to - from) : 0;
+  var length = rangeLength(from, to);
   var result = Array(length);
   var idx = 0;
   while (idx < length) {
@@ -32,4 +32,18 @@ var range = _curry2(function range(from, to) {
   }
   return result;
 });
+
+/**
+ * @param {int} from
+ * @param {int} to
+ * @returns {int}
+ * @requires -1000000 <= from && from <= 1000000
+ * @requires -1000000 <= to && to <= 1000000
+ * @ensures result >= 0
+ * @ensures result === (from < to ? to - from : 0)
+ */
+function rangeLength(from, to) {
+  return from < to ? Math.ceil(to - from) : 0;
+}
+
 export default range;

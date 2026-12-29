@@ -22,9 +22,20 @@ import curryN from './curryN.js';
  * @symb R.nthArg(1)(a, b, c) = b
  */
 var nthArg = _curry1(function nthArg(n) {
-  var arity = n < 0 ? 1 : n + 1;
+  var arity = nthArgArity(n);
   return curryN(arity, function() {
     return _nth(n, arguments);
   });
 });
+
+/**
+ * @param {int} n
+ * @returns {int}
+ * @requires -100 <= n && n <= 9
+ * @ensures 1 <= result && result <= 10
+ */
+function nthArgArity(n) {
+  return n < 0 ? 1 : n + 1;
+}
+
 export default nthArg;

@@ -22,5 +22,17 @@ import _curry2 from './internal/_curry2.js';
  *      R.lt('a', 'z'); //=> true
  *      R.lt('z', 'a'); //=> false
  */
-var lt = _curry2(function lt(a, b) { return a < b; });
+var lt = _curry2(ltValue);
+
+/**
+ * @param {number} a
+ * @param {number} b
+ * @returns {boolean}
+ * @ensures result === (b > a)
+ * @ensures implies(Number.isNaN(a) || Number.isNaN(b), !result)
+ */
+function ltValue(a, b) {
+  return a < b;
+}
+
 export default lt;

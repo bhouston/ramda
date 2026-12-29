@@ -27,7 +27,16 @@ var trim = !hasProtoTrim || ws.trim() || !zeroWidth.trim() ?
     var endRx = new RegExp('[' + ws + '][' + ws + ']*$');
     return str.replace(beginRx, '').replace(endRx, '');
   }) :
-  _curry1(function trim(str) {
-    return str.trim();
-  });
+  _curry1(trimValue);
+
+/**
+ * @param {string} str
+ * @returns {string}
+ * @ensures result.length <= str.length
+ * @ensures result === str.trim()
+ */
+function trimValue(str) {
+  return str.trim();
+}
+
 export default trim;

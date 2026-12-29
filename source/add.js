@@ -18,7 +18,17 @@ import _curry2 from './internal/_curry2.js';
  *      R.add(2, 3);       //=>  5
  *      R.add(7)(10);      //=> 17
  */
-var add = _curry2(function add(a, b) {
+var add = _curry2(addValue);
+
+/**
+ * @param {number} a
+ * @param {number} b
+ * @returns {number}
+ * @ensures Object.is(result, a + b)
+ * @ensures implies(b === 0 && !Number.isNaN(a), result === a)
+ */
+function addValue(a, b) {
   return Number(a) + Number(b);
-});
+}
+
 export default add;

@@ -28,7 +28,19 @@ import _curry3 from './internal/_curry3.js';
  *
  * @symb R.o(f, g, x) = f(g(x))
  */
-var o = _curry3(function o(f, g, x) {
+var o = _curry3(oValue);
+
+/**
+ * @param {(n: int) => int} f
+ * @pure f
+ * @param {(n: int) => int} g
+ * @pure g
+ * @param {int} x
+ * @returns {int}
+ * @ensures result === f(g(x))
+ */
+function oValue(f, g, x) {
   return f(g(x));
-});
+}
+
 export default o;

@@ -25,8 +25,22 @@ import _xfindLastIndex from './internal/_xfindLastIndex.js';
  *      R.findLastIndex(R.propEq(1, 'a'))(xs); //=> 1
  *      R.findLastIndex(R.propEq(4, 'a'))(xs); //=> -1
  */
-var findLastIndex = _curry2(_dispatchable([], _xfindLastIndex, function findLastIndex(fn, list) {
+var findLastIndex = _curry2(_dispatchable([], _xfindLastIndex, findLastIndexValue));
+
+/**
+ * @param {(a: int) => boolean} fn
+ * @pure fn
+ * @param {readonly int[]} list
+ * @returns {int}
+ * @ensures -1 <= result && result < list.length
+ * @ensures implies(result >= 0, fn(list[result]))
+ * @ensures (result === -1) === forall(0, list.length, (i) => !fn(list[i]))
+ * @ensures implies(result >= 0, forall(result + 1, list.length, (i) => !fn(list[i])))
+ */
+function findLastIndexValue(fn, list) {
   var idx = list.length - 1;
+  /** @invariant -1 <= idx && idx < list.length
+   * @invariant forall(idx + 1, list.length, (i) => !fn(list[i])) */
   while (idx >= 0) {
     if (fn(list[idx])) {
       return idx;
@@ -34,5 +48,6 @@ var findLastIndex = _curry2(_dispatchable([], _xfindLastIndex, function findLast
     idx -= 1;
   }
   return -1;
-}));
+}
+
 export default findLastIndex;

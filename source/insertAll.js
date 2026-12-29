@@ -20,11 +20,23 @@ import _curry3 from './internal/_curry3.js';
  *      R.insertAll(2, ['x','y','z'], [1,2,3,4]); //=> [1,2,'x','y','z',3,4]
  */
 var insertAll = _curry3(function insertAll(idx, elts, list) {
-  idx = idx < list.length && idx >= 0 ? idx : list.length;
+  idx = insertAllIndex(idx, list);
   return [].concat(
     Array.prototype.slice.call(list, 0, idx),
     elts,
     Array.prototype.slice.call(list, idx)
   );
 });
+
+/**
+ * @param {int} idx
+ * @param {readonly int[]} list
+ * @returns {int}
+ * @ensures 0 <= result && result <= list.length
+ * @ensures implies(idx < 0 || idx >= list.length, result === list.length)
+ */
+function insertAllIndex(idx, list) {
+  return idx < list.length && idx >= 0 ? idx : list.length;
+}
+
 export default insertAll;

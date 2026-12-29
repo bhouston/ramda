@@ -20,7 +20,15 @@ import _curry1 from './internal/_curry1.js';
  *      R.not(0); //=> true
  *      R.not(1); //=> false
  */
-var not = _curry1(function not(a) {
+var not = _curry1(notValue);
+
+/**
+ * @param {boolean} a
+ * @returns {boolean}
+ * @ensures !result === a
+ */
+function notValue(a) {
   return !a;
-});
+}
+
 export default not;

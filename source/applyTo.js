@@ -19,5 +19,17 @@ import _curry2 from './internal/_curry2.js';
  *      t42(R.identity); //=> 42
  *      t42(R.add(1)); //=> 43
  */
-var applyTo = _curry2(function applyTo(x, f) { return f(x); });
+var applyTo = _curry2(applyToValue);
+
+/**
+ * @param {int} x
+ * @param {(n: int) => int} f
+ * @pure f
+ * @returns {int}
+ * @ensures result === f(x)
+ */
+function applyToValue(x, f) {
+  return f(x);
+}
+
 export default applyTo;

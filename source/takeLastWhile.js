@@ -28,10 +28,26 @@ import slice from './slice.js';
  *      R.takeLastWhile(x => x !== 'R' , 'Ramda'); //=> 'amda'
  */
 var takeLastWhile = _curry2(function takeLastWhile(fn, xs) {
-  var idx = xs.length - 1;
-  while (idx >= 0 && fn(xs[idx])) {
-    idx -= 1;
-  }
+  var idx = takeLastWhileBoundary(fn, xs);
   return slice(idx + 1, Infinity, xs);
 });
 export default takeLastWhile;
+
+/**
+ * @param {(n: int) => boolean} fn
+ * @pure fn
+ * @param {readonly int[]} xs
+ * @returns {int}
+ * @ensures -1 <= result && result < xs.length
+ * @ensures forall(result + 1, xs.length, (i) => fn(xs[i]))
+ * @ensures implies(result >= 0, !fn(xs[result]))
+ */
+function takeLastWhileBoundary(fn, xs) {
+  var idx = xs.length - 1;
+  /** @invariant -1 <= idx && idx < xs.length
+   * @invariant forall(idx + 1, xs.length, (i) => fn(xs[i])) */
+  while (idx >= 0 && fn(xs[idx])) {
+    idx -= 1;
+  }
+  return idx;
+}

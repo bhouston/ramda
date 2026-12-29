@@ -34,11 +34,27 @@ import slice from './slice.js';
  *      R.takeWhile(x => x !== 'd' , 'Ramda'); //=> 'Ram'
  */
 var takeWhile = _curry2(_dispatchable(['takeWhile'], _xtakeWhile, function takeWhile(fn, xs) {
-  var idx = 0;
-  var len = xs.length;
-  while (idx < len && fn(xs[idx])) {
-    idx += 1;
-  }
+  var idx = takeWhileBoundary(fn, xs);
   return slice(0, idx, xs);
 }));
 export default takeWhile;
+
+/**
+ * @param {(n: int) => boolean} fn
+ * @pure fn
+ * @param {readonly int[]} xs
+ * @returns {int}
+ * @ensures 0 <= result && result <= xs.length
+ * @ensures forall(0, result, (i) => fn(xs[i]))
+ * @ensures implies(result < xs.length, !fn(xs[result]))
+ */
+function takeWhileBoundary(fn, xs) {
+  var idx = 0;
+  var len = xs.length;
+  /** @invariant 0 <= idx && idx <= xs.length
+   * @invariant forall(0, idx, (i) => fn(xs[i])) */
+  while (idx < len && fn(xs[idx])) {
+    idx += 1;
+  }
+  return idx;
+}

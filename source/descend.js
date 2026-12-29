@@ -26,9 +26,22 @@ import _curry3 from './internal/_curry3.js';
  *      const peopleByOldestFirst = R.sort(byAge, people);
  *      //=> [{ name: 'Peter', age: 78 }, { name: 'Emma', age: 70 }, { name: 'Mikhail', age: 62 }]
  */
-var descend = _curry3(function descend(fn, a, b) {
+var descend = _curry3(descendValue);
+
+/**
+ * @param {(n: int) => int} fn
+ * @pure fn
+ * @param {int} a
+ * @param {int} b
+ * @returns {int}
+ * @ensures -1 <= result && result <= 1
+ * @ensures (result === 0) === (fn(a) === fn(b))
+ * @ensures (result === -1) === (fn(a) > fn(b))
+ */
+function descendValue(fn, a, b) {
   var aa = fn(a);
   var bb = fn(b);
   return aa > bb ? -1 : aa < bb ? 1 : 0;
-});
+}
+
 export default descend;

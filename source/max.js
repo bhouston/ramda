@@ -21,11 +21,6 @@ import toString from './toString.js';
 var max = _curry2(function max(a, b) {
   if (a === b) { return b; }
 
-  function safeMax(x, y) {
-    if ((x > y) !== (y > x)) { return y > x ? y : x; }
-    return undefined;
-  }
-
   var maxByValue = safeMax(a, b);
   if (maxByValue !== undefined) { return maxByValue; }
 
@@ -38,4 +33,17 @@ var max = _curry2(function max(a, b) {
 
   return b;
 });
+
+/**
+ * @param {int} x
+ * @param {int} y
+ * @returns {int | undefined}
+ * @ensures (result === undefined) === (x === y)
+ * @ensures implies(result !== undefined, result >= x && result >= y)
+ */
+function safeMax(x, y) {
+  if ((x > y) !== (y > x)) { return y > x ? y : x; }
+  return undefined;
+}
+
 export default max;
