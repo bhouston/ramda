@@ -1,6 +1,8 @@
 # VerifyScript study of Ramda
 
-Run `sh verify-study.sh` from this checkout with the [VerifyScript CLI](https://github.com/bhouston/verifyscript) on your path. Set `VSC` to use a specific executable.
+```sh
+npm run verify
+```
 
 The 54 checks include arithmetic, argument order, comparisons, negative offsets, loop boundaries and first and last matches. The branch lifts selected callbacks out of currying and dispatch expressions and extracts index calculations. The exported API still applies the original wrappers. The proofs cover the named helpers in isolation, under their individual type, range and callback assumptions.
 
