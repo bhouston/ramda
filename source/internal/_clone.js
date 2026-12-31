@@ -89,6 +89,11 @@ function copyError(value, copy, deep, map) {
   return result;
 }
 
+/**
+ * @param {unknown} param
+ * @returns {boolean}
+ * @ensures result === (param === null || typeof param !== 'object' && typeof param !== 'function')
+ */
 function _isPrimitive(param) {
   var type = typeof param;
   return param == null || (type != 'object' && type != 'function');

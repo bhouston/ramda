@@ -14,8 +14,16 @@ var hasArgsEnumBug = (function() {
   return arguments.propertyIsEnumerable('length');
 }());
 
-var contains = function contains(list, item) {
+/**
+ * @param {readonly unknown[]} list
+ * @param {unknown} item
+ * @returns {boolean}
+ * @ensures result === exists(0, list.length, (i) => list[i] === item)
+ */
+function contains(list, item) {
   var idx = 0;
+  /** @invariant 0 <= idx && idx <= list.length
+   * @invariant forall(0, idx, (i) => list[i] !== item) */
   while (idx < list.length) {
     if (list[idx] === item) {
       return true;
@@ -23,7 +31,7 @@ var contains = function contains(list, item) {
     idx += 1;
   }
   return false;
-};
+}
 
 /**
  * Returns a list containing the names of all the enumerable own properties of

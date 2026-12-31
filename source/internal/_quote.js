@@ -1,3 +1,8 @@
+/**
+ * @param {string} s
+ * @returns {string}
+ * @ensures result.length >= 2 && result.startsWith('"') && result.endsWith('"')
+ */
 export default function _quote(s) {
   var escaped = s
     .replace(/\\/g, '\\\\')

@@ -1,7 +1,15 @@
 /**
  * Polyfill from <https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString>.
  */
-var pad = function pad(n) { return (n < 10 ? '0' : '') + n; };
+
+/**
+ * @param {int} n
+ * @returns {string}
+ * @requires 0 <= n && n <= 99
+ * @ensures implies(n < 10, result.startsWith('0'))
+ * @ensures result.length >= 2
+ */
+function pad(n) { return (n < 10 ? '0' : '') + n; }
 
 var _toISOString = typeof Date.prototype.toISOString === 'function' ?
   function _toISOString(d) {

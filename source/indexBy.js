@@ -25,5 +25,14 @@ import reduceBy from './reduceBy.js';
  *      R.indexBy(R.prop('id'), list);
  *      //=> {abc: {id: 'abc', title: 'B'}, xyz: {id: 'xyz', title: 'A'}}
  */
-var indexBy = reduceBy(function(acc, elem) { return elem; }, null);
+var indexBy = reduceBy(lastElement, null);
+
+/**
+ * @param {unknown} acc
+ * @param {number} elem
+ * @returns {number}
+ * @ensures Object.is(result, elem)
+ */
+function lastElement(acc, elem) { return elem; }
+
 export default indexBy;
