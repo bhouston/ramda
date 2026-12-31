@@ -22,6 +22,7 @@ module.exports = {
     'source/findLast.js',
     'source/findLastIndex.js',
     'source/forEach.js',
+    'source/groupBy.js',
     'source/gt.js',
     'source/gte.js',
     'source/indexBy.js',
