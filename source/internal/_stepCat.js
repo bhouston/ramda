@@ -15,9 +15,17 @@ var _stepCatArray = {
 };
 var _stepCatString = {
   '@@transducer/init': String,
-  '@@transducer/step': function(a, b) { return a + b; },
+  '@@transducer/step': joinTexts,
   '@@transducer/result': _identity
 };
+/**
+ * @param {string} a
+ * @param {string} b
+ * @returns {string}
+ * @ensures result === a + b
+ */
+function joinTexts(a, b) { return a + b; }
+
 var _stepCatObject = {
   '@@transducer/init': Object,
   '@@transducer/step': function(result, input) {

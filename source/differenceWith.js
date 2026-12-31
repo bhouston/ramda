@@ -27,10 +27,22 @@ import _curry3 from './internal/_curry3.js';
  *      R.differenceWith(R.equals, [1, 2, 3, 3, 3], []); //=> [1, 2, 3]
  *      R.differenceWith(R.equals, [1, 2, 3, 3, 3], [1]); //=> [2, 3]
  */
-var differenceWith = _curry3(function differenceWith(pred, first, second) {
+var differenceWith = _curry3(differenceValues);
+
+/**
+ * @param {(a: int, b: int) => boolean} pred
+ * @pure pred
+ * @param {readonly int[]} first
+ * @param {readonly int[]} second
+ * @returns {int[]}
+ * @ensures result.length <= first.length
+ */
+function differenceValues(pred, first, second) {
+  /** @type {int[]} */
   var out = [];
   var idx = 0;
   var firstLen = first.length;
+  /** @invariant 0 <= idx && idx <= first.length && out.length <= idx */
   while (idx < firstLen) {
     if (!_includesWith(pred, first[idx], second) &&
         !_includesWith(pred, first[idx], out)) {
@@ -39,5 +51,6 @@ var differenceWith = _curry3(function differenceWith(pred, first, second) {
     idx += 1;
   }
   return out;
-});
+}
+
 export default differenceWith;
