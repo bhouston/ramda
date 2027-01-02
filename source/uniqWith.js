@@ -28,11 +28,24 @@ import _xuniqWith from './internal/_xuniqWith.js';
  *      R.uniqWith(strEq)([1, '1', 1]);    //=> [1]
  *      R.uniqWith(strEq)(['1', 1, 1]);    //=> ['1']
  */
-var uniqWith = _curry2(_dispatchable([], _xuniqWith, function(pred, list) {
+var uniqWith = _curry2(_dispatchable([], _xuniqWith, uniqueValues));
+
+/**
+ * @param {(a: int, b: int) => boolean} pred
+ * @pure pred
+ * @param {readonly int[]} list
+ * @returns {int[]}
+ * @ensures result.length <= list.length
+ * @ensures implies(list.length > 0, result.length > 0)
+ */
+function uniqueValues(pred, list) {
   var idx = 0;
   var len = list.length;
+  /** @type {int[]} */
   var result = [];
   var item;
+  /** @invariant 0 <= idx && idx <= list.length && result.length <= idx
+   * @invariant implies(idx > 0, result.length > 0) */
   while (idx < len) {
     item = list[idx];
     if (!_includesWith(pred, item, result)) {
@@ -41,5 +54,6 @@ var uniqWith = _curry2(_dispatchable([], _xuniqWith, function(pred, list) {
     idx += 1;
   }
   return result;
-}));
+}
+
 export default uniqWith;

@@ -21,11 +21,6 @@ import toString from './toString.js';
 var min = _curry2(function min(a, b) {
   if (a === b) { return a; }
 
-  function safeMin(x, y) {
-    if ((x < y) !== (y < x)) { return y < x ? y : x; }
-    return undefined;
-  }
-
   var minByValue = safeMin(a, b);
   if (minByValue !== undefined) { return minByValue; }
 
@@ -38,4 +33,17 @@ var min = _curry2(function min(a, b) {
 
   return a;
 });
+
+/**
+ * @param {int} x
+ * @param {int} y
+ * @returns {int | undefined}
+ * @ensures (result === undefined) === (x === y)
+ * @ensures implies(result !== undefined, result <= x && result <= y)
+ */
+function safeMin(x, y) {
+  if ((x < y) !== (y < x)) { return y < x ? y : x; }
+  return undefined;
+}
+
 export default min;

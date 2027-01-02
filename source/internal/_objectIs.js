@@ -1,4 +1,10 @@
 // Based on https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/is
+/**
+ * @param {float64} a
+ * @param {float64} b
+ * @returns {boolean}
+ * @ensures result === Object.is(a, b)
+ */
 function _objectIs(a, b) {
   // SameValue algorithm
   if (a === b) { // Steps 1-5, 7-10

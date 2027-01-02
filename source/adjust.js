@@ -38,9 +38,23 @@ var adjust = _curry3(function adjust(idx, fn, list) {
   if (idx >= len || idx < -len) {
     return list;
   }
-  var _idx = (len + idx) % len;
+  var _idx = adjustIndex(len, idx);
   var _list = _concat(list);
   _list[_idx] = fn(list[_idx]);
   return _list;
 });
+
+/**
+ * @param {int} len
+ * @param {int} idx
+ * @returns {int}
+ * @requires 0 < len && len <= 4294967295
+ * @requires -len <= idx && idx < len
+ * @ensures result >= 0 && result < len
+ * @ensures result === (idx < 0 ? len + idx : idx)
+ */
+function adjustIndex(len, idx) {
+  return (len + idx) % len;
+}
+
 export default adjust;

@@ -15,5 +15,15 @@ import _curry1 from './internal/_curry1.js';
  *
  *      R.negate(42); //=> -42
  */
-var negate = _curry1(function negate(n) { return -n; });
+var negate = _curry1(negateValue);
+
+/**
+ * @param {number} n
+ * @returns {number}
+ * @ensures Object.is(-result, n)
+ */
+function negateValue(n) {
+  return -n;
+}
+
 export default negate;

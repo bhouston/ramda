@@ -27,8 +27,19 @@ import _xall from './internal/_xall.js';
  *      R.all(equals3)([3, 3, 3, 3]); //=> true
  *      R.all(equals3)([3, 3, 1, 3]); //=> false
  */
-var all = _curry2(_dispatchable(['all'], _xall, function all(fn, list) {
+var all = _curry2(_dispatchable(['all'], _xall, allValue));
+
+/**
+ * @param {(a: int) => boolean} fn
+ * @pure fn
+ * @param {readonly int[]} list
+ * @returns {boolean}
+ * @ensures result === forall(0, list.length, (i) => fn(list[i]))
+ */
+function allValue(fn, list) {
   var idx = 0;
+  /** @invariant 0 <= idx && idx <= list.length
+   * @invariant forall(0, idx, (i) => fn(list[i])) */
   while (idx < list.length) {
     if (!fn(list[idx])) {
       return false;
@@ -36,5 +47,6 @@ var all = _curry2(_dispatchable(['all'], _xall, function all(fn, list) {
     idx += 1;
   }
   return true;
-}));
+}
+
 export default all;

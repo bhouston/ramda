@@ -21,9 +21,21 @@ import _curry3 from './internal/_curry3.js';
  *      R.insert(2, 'x', [1,2,3,4]); //=> [1,2,'x',3,4]
  */
 var insert = _curry3(function insert(idx, elt, list) {
-  idx = idx < list.length && idx >= 0 ? idx : list.length;
+  idx = insertIndex(idx, list);
   var result = Array.prototype.slice.call(list, 0);
   result.splice(idx, 0, elt);
   return result;
 });
+
+/**
+ * @param {int} idx
+ * @param {readonly int[]} list
+ * @returns {int}
+ * @ensures 0 <= result && result <= list.length
+ * @ensures implies(idx < 0 || idx >= list.length, result === list.length)
+ */
+function insertIndex(idx, list) {
+  return idx < list.length && idx >= 0 ? idx : list.length;
+}
+
 export default insert;

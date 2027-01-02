@@ -43,8 +43,19 @@ import reduceBy from './reduceBy.js';
  *      //   'F': [{name: 'Eddy', score: 58}]
  *      // }
  */
-var groupBy = _curry2(_checkForMethod('groupBy', reduceBy(function(acc, item) {
+var groupBy = _curry2(_checkForMethod('groupBy', reduceBy(appendItem, [])));
+
+/**
+ * @param {number[]} acc
+ * @param {number} item
+ * @returns {number[]}
+ * @requires acc.length < 4294967295
+ * @ensures acc.length === old(acc.length) + 1
+ * @ensures Object.is(acc[acc.length - 1], item)
+ */
+function appendItem(acc, item) {
   acc.push(item);
   return acc;
-}, [])));
+}
+
 export default groupBy;

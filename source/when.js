@@ -29,7 +29,19 @@ import _curry3 from './internal/_curry3.js';
  *      truncate('12345');         //=> '12345'
  *      truncate('0123456789ABC'); //=> '0123456789…'
  */
-var when = _curry3(function when(pred, whenTrueFn, x) {
+var when = _curry3(whenValue);
+
+/**
+ * @param {(n: int) => boolean} pred
+ * @pure pred
+ * @param {(n: int) => int} whenTrueFn
+ * @pure whenTrueFn
+ * @param {int} x
+ * @returns {int}
+ * @ensures result === (pred(x) ? whenTrueFn(x) : x)
+ */
+function whenValue(pred, whenTrueFn, x) {
   return pred(x) ? whenTrueFn(x) : x;
-});
+}
+
 export default when;

@@ -26,7 +26,20 @@ import curryN from './internal/_curryN.js';
  *      containsInsensitive('o', 'FOO'); //=> true
  * @symb R.on(f, g, a, b) = f(g(a), g(b))
  */
-var on = curryN(4, [], function on(f, g, a, b) {
+var on = curryN(4, [], onValues);
+
+/**
+ * @param {(x: number, y: number) => number} f
+ * @pure f
+ * @param {(x: number) => number} g
+ * @pure g
+ * @param {number} a
+ * @param {number} b
+ * @returns {number}
+ * @ensures Object.is(result, f(g(a), g(b)))
+ */
+function onValues(f, g, a, b) {
   return f(g(a), g(b));
-});
+}
+
 export default on;

@@ -28,8 +28,19 @@ import _xany from './internal/_xany.js';
  *      R.any(lessThan0)([1, 2]); //=> false
  *      R.any(lessThan2)([1, 2]); //=> true
  */
-var any = _curry2(_dispatchable(['any'], _xany, function any(fn, list) {
+var any = _curry2(_dispatchable(['any'], _xany, anyValue));
+
+/**
+ * @param {(a: int) => boolean} fn
+ * @pure fn
+ * @param {readonly int[]} list
+ * @returns {boolean}
+ * @ensures result === exists(0, list.length, (i) => fn(list[i]))
+ */
+function anyValue(fn, list) {
   var idx = 0;
+  /** @invariant 0 <= idx && idx <= list.length
+   * @invariant forall(0, idx, (i) => !fn(list[i])) */
   while (idx < list.length) {
     if (fn(list[idx])) {
       return true;
@@ -37,5 +48,6 @@ var any = _curry2(_dispatchable(['any'], _xany, function any(fn, list) {
     idx += 1;
   }
   return false;
-}));
+}
+
 export default any;

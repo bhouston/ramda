@@ -24,7 +24,17 @@ import _curry2 from './internal/_curry2.js';
  *      // parseInt('string') results in NaN
  *      defaultTo42(parseInt('string')); //=> 42
  */
-var defaultTo = _curry2(function defaultTo(d, v) {
+var defaultTo = _curry2(defaultToValue);
+
+/**
+ * @param {number} d
+ * @param {number | undefined | null} v
+ * @returns {number}
+ * @ensures implies(v === null || v === undefined || v !== v, Object.is(result, d))
+ * @ensures implies(v !== null && v !== undefined && v === v, Object.is(result, v))
+ */
+function defaultToValue(d, v) {
   return v == null || v !== v ? d : v;
-});
+}
+
 export default defaultTo;

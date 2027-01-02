@@ -21,8 +21,8 @@ import _curry3 from './internal/_curry3.js';
 var move = _curry3(function(from, to, list) {
   var length = list.length;
   var result = list.slice();
-  var positiveFrom = from < 0 ? length + from : from;
-  var positiveTo = to < 0 ? length + to : to;
+  var positiveFrom = moveIndex(length, from);
+  var positiveTo = moveIndex(length, to);
   var item = result.splice(positiveFrom, 1);
 
   return positiveFrom < 0 || positiveFrom >= list.length
@@ -33,5 +33,17 @@ var move = _curry3(function(from, to, list) {
       .concat(item)
       .concat(result.slice(positiveTo, list.length));
 });
+
+/**
+ * @param {int} length
+ * @param {int} from
+ * @returns {int}
+ * @requires 0 <= length && length <= 4294967295
+ * @requires -length <= from && from < length
+ * @ensures 0 <= result && result < length
+ */
+function moveIndex(length, from) {
+  return from < 0 ? length + from : from;
+}
 
 export default move;

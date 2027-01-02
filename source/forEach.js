@@ -36,13 +36,25 @@ import _curry2 from './internal/_curry2.js';
  *      // logs 8
  * @symb R.forEach(f, [a, b, c]) = [a, b, c]
  */
-var forEach = _curry2(_checkForMethod('forEach', function forEach(fn, list) {
+var forEach = _curry2(_checkForMethod('forEach', forEachValue));
+
+/**
+ * @param {(x: number) => number} fn
+ * @pure fn
+ * @param {readonly number[]} list
+ * @returns {readonly number[]}
+ * @ensures result.length === list.length
+ * @ensures forall(0, list.length, (i) => Object.is(result[i], list[i]))
+ */
+function forEachValue(fn, list) {
   var len = list.length;
   var idx = 0;
+  /** @invariant 0 <= idx && idx <= list.length */
   while (idx < len) {
     fn(list[idx]);
     idx += 1;
   }
   return list;
-}));
+}
+
 export default forEach;

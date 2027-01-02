@@ -8,12 +8,15 @@
  * @since v0.9.0
  * @category Function
  * @sig * -> Boolean
- * @param {*}
  * @return {Boolean}
  * @see R.T
  * @example
  *
  *      R.F(); //=> false
  */
-var F = function() {return false;};
+/**
+ * @returns {boolean}
+ * @ensures !result
+ */
+function F() { return false; }
 export default F;

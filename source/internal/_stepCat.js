@@ -7,17 +7,35 @@ import objOf from '../objOf.js';
 
 var _stepCatArray = {
   '@@transducer/init': Array,
-  '@@transducer/step': function(xs, x) {
-    xs.push(x);
-    return xs;
-  },
+  '@@transducer/step': appendValue,
   '@@transducer/result': _identity
 };
+/**
+ * @param {number[]} xs
+ * @param {number} x
+ * @returns {number[]}
+ * @requires xs.length < 4294967295
+ * @ensures xs.length === old(xs.length) + 1
+ * @ensures Object.is(xs[xs.length - 1], x)
+ */
+function appendValue(xs, x) {
+  xs.push(x);
+  return xs;
+}
+
 var _stepCatString = {
   '@@transducer/init': String,
-  '@@transducer/step': function(a, b) { return a + b; },
+  '@@transducer/step': joinTexts,
   '@@transducer/result': _identity
 };
+/**
+ * @param {string} a
+ * @param {string} b
+ * @returns {string}
+ * @ensures result === a + b
+ */
+function joinTexts(a, b) { return a + b; }
+
 var _stepCatObject = {
   '@@transducer/init': Object,
   '@@transducer/step': function(result, input) {

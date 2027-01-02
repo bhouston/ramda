@@ -22,5 +22,17 @@ import _curry2 from './internal/_curry2.js';
  *      R.lte('a', 'z'); //=> true
  *      R.lte('z', 'a'); //=> false
  */
-var lte = _curry2(function lte(a, b) { return a <= b; });
+var lte = _curry2(lteValue);
+
+/**
+ * @param {number} a
+ * @param {number} b
+ * @returns {boolean}
+ * @ensures result === (b >= a)
+ * @ensures implies(Number.isNaN(a) || Number.isNaN(b), !result)
+ */
+function lteValue(a, b) {
+  return a <= b;
+}
+
 export default lte;

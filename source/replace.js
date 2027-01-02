@@ -25,7 +25,17 @@ import _curry3 from './internal/_curry3.js';
  *      // Use the "g" (global) flag to replace all occurrences:
  *      R.replace(/foo/g, 'bar', 'foo foo foo'); //=> 'bar bar bar'
  */
-var replace = _curry3(function replace(regex, replacement, str) {
+var replace = _curry3(replaceValue);
+
+/**
+ * @param {string} regex
+ * @param {string} replacement
+ * @param {string} str
+ * @returns {string}
+ * @ensures implies(str.indexOf(regex) === -1, result === str)
+ */
+function replaceValue(regex, replacement, str) {
   return str.replace(regex, replacement);
-});
+}
+
 export default replace;

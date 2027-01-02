@@ -25,5 +25,14 @@ import reduceBy from './reduceBy.js';
  *      const letters = ['a', 'b', 'A', 'a', 'B', 'c'];
  *      R.countBy(R.toLower)(letters);   //=> {'a': 3, 'b': 2, 'c': 1}
  */
-var countBy = reduceBy(function(acc, elem) { return acc + 1; }, 0);
+var countBy = reduceBy(countOne, 0);
+
+/**
+ * @param {number} acc
+ * @param {unknown} elem
+ * @returns {number}
+ * @ensures Object.is(result, acc + 1)
+ */
+function countOne(acc, elem) { return acc + 1; }
+
 export default countBy;

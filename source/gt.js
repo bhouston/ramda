@@ -22,5 +22,17 @@ import _curry2 from './internal/_curry2.js';
  *      R.gt('a', 'z'); //=> false
  *      R.gt('z', 'a'); //=> true
  */
-var gt = _curry2(function gt(a, b) { return a > b; });
+var gt = _curry2(gtValue);
+
+/**
+ * @param {number} a
+ * @param {number} b
+ * @returns {boolean}
+ * @ensures result === (b < a)
+ * @ensures implies(Number.isNaN(a) || Number.isNaN(b), !result)
+ */
+function gtValue(a, b) {
+  return a > b;
+}
+
 export default gt;

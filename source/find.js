@@ -27,14 +27,28 @@ import _xfind from './internal/_xfind.js';
  *      R.find(R.propEq(2, 'a'))(xs); //=> {a: 2}
  *      R.find(R.propEq(4, 'a'))(xs); //=> undefined
  */
-var find = _curry2(_dispatchable(['find'], _xfind, function find(fn, list) {
+var find = _curry2(_dispatchable(['find'], _xfind, findValue));
+
+/**
+ * @param {(a: int) => boolean} fn
+ * @pure fn
+ * @param {readonly int[]} list
+ * @returns {int | undefined}
+ * @ensures implies(result !== undefined, fn(result))
+ * @ensures (result === undefined) === forall(0, list.length, (i) => !fn(list[i]))
+ */
+function findValue(fn, list) {
   var idx = 0;
   var len = list.length;
+  /** @invariant 0 <= idx && idx <= list.length
+   * @invariant forall(0, idx, (i) => !fn(list[i])) */
   while (idx < len) {
     if (fn(list[idx])) {
       return list[idx];
     }
     idx += 1;
   }
-}));
+  return undefined;
+}
+
 export default find;

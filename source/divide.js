@@ -23,5 +23,17 @@ import _curry2 from './internal/_curry2.js';
  *      const reciprocal = R.divide(1);
  *      reciprocal(4);   //=> 0.25
  */
-var divide = _curry2(function divide(a, b) { return a / b; });
+var divide = _curry2(divideValue);
+
+/**
+ * @param {number} a
+ * @param {number} b
+ * @returns {number}
+ * @ensures Object.is(result, a / b)
+ * @ensures implies(b === 1, Object.is(result, a))
+ */
+function divideValue(a, b) {
+  return a / b;
+}
+
 export default divide;

@@ -22,5 +22,17 @@ import _curry2 from './internal/_curry2.js';
  *      R.gte('a', 'z'); //=> false
  *      R.gte('z', 'a'); //=> true
  */
-var gte = _curry2(function gte(a, b) { return a >= b; });
+var gte = _curry2(gteValue);
+
+/**
+ * @param {number} a
+ * @param {number} b
+ * @returns {boolean}
+ * @ensures result === (b <= a)
+ * @ensures implies(Number.isNaN(a) || Number.isNaN(b), !result)
+ */
+function gteValue(a, b) {
+  return a >= b;
+}
+
 export default gte;

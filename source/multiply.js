@@ -21,5 +21,17 @@ import _curry2 from './internal/_curry2.js';
  *      triple(4);       //=> 12
  *      R.multiply(2, 5);  //=> 10
  */
-var multiply = _curry2(function multiply(a, b) { return a * b; });
+var multiply = _curry2(multiplyValue);
+
+/**
+ * @param {number} a
+ * @param {number} b
+ * @returns {number}
+ * @ensures Object.is(result, a * b)
+ * @ensures implies(b === 1, Object.is(result, a))
+ */
+function multiplyValue(a, b) {
+  return a * b;
+}
+
 export default multiply;

@@ -25,13 +25,27 @@ import _xfindLast from './internal/_xfindLast.js';
  *      R.findLast(R.propEq(1, 'a'))(xs); //=> {a: 1, b: 1}
  *      R.findLast(R.propEq(4, 'a'))(xs); //=> undefined
  */
-var findLast = _curry2(_dispatchable([], _xfindLast, function findLast(fn, list) {
+var findLast = _curry2(_dispatchable([], _xfindLast, findLastValue));
+
+/**
+ * @param {(a: int) => boolean} fn
+ * @pure fn
+ * @param {readonly int[]} list
+ * @returns {int | undefined}
+ * @ensures implies(result !== undefined, fn(result))
+ * @ensures (result === undefined) === forall(0, list.length, (i) => !fn(list[i]))
+ */
+function findLastValue(fn, list) {
   var idx = list.length - 1;
+  /** @invariant -1 <= idx && idx < list.length
+   * @invariant forall(idx + 1, list.length, (i) => !fn(list[i])) */
   while (idx >= 0) {
     if (fn(list[idx])) {
       return list[idx];
     }
     idx -= 1;
   }
-}));
+  return undefined;
+}
+
 export default findLast;

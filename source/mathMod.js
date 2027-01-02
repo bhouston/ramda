@@ -38,6 +38,18 @@ import _isInteger from './internal/_isInteger.js';
 var mathMod = _curry2(function mathMod(m, p) {
   if (!_isInteger(m)) { return NaN; }
   if (!_isInteger(p) || p < 1) { return NaN; }
-  return ((m % p) + p) % p;
+  return mathModValue(m, p);
 });
+
+/**
+ * @param {int} m
+ * @param {int} p
+ * @returns {int}
+ * @requires p >= 1 && p <= 4503599627370495
+ * @ensures 0 <= result && result < p
+ */
+function mathModValue(m, p) {
+  return ((m % p) + p) % p;
+}
+
 export default mathMod;

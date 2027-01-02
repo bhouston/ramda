@@ -24,10 +24,22 @@ var median = _curry1(function median(list) {
   if (len === 0) {
     return NaN;
   }
-  var width = 2 - len % 2;
+  var width = medianWidth(len);
   var idx = (len - width) / 2;
   return mean(Array.prototype.slice.call(list, 0).sort(function(a, b) {
     return a < b ? -1 : a > b ? 1 : 0;
   }).slice(idx, idx + width));
 });
+
+/**
+ * @param {int} len
+ * @returns {int}
+ * @requires len > 0
+ * @ensures 1 <= result && result <= 2
+ * @ensures (result === 2) === (len % 2 === 0)
+ */
+function medianWidth(len) {
+  return 2 - len % 2;
+}
+
 export default median;

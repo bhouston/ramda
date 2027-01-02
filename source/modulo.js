@@ -26,5 +26,18 @@ import _curry2 from './internal/_curry2.js';
  *      isOdd(42); //=> 0
  *      isOdd(21); //=> 1
  */
-var modulo = _curry2(function modulo(a, b) { return a % b; });
+var modulo = _curry2(moduloValue);
+
+/**
+ * @param {int} a
+ * @param {int} b
+ * @returns {int}
+ * @requires b > 0
+ * @ensures -b < result && result < b
+ * @ensures implies(a >= 0, result >= 0)
+ */
+function moduloValue(a, b) {
+  return a % b;
+}
+
 export default modulo;
